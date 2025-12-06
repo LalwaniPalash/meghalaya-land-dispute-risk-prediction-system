@@ -1,0 +1,291 @@
+# Configuration for Meghalaya Land Dispute Risk Prediction System
+
+# Application Settings
+app:
+  name: "meghalaya-land-dispute-risk"
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"
+  timezone: "Asia/Kolkata"
+
+# API Settings
+api:
+  title: "Meghalaya Land Dispute Risk Prediction API"
+  description: "API for predicting land-related dispute risks in Meghalaya"
+  version: "1.0.0"
+  prefix: "/api/v1"
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 4
+
+# Database Configuration
+database:
+  # PostgreSQL Settings
+  postgres:
+    host: "${POSTGRES_HOST:localhost}"
+    port: "${POSTGRES_PORT:5432}"
+    database: "${POSTGRES_DB:meghalaya_land_db}"
+    username: "${POSTGRES_USER:postgres}"
+    password: "${POSTGRES_PASSWORD:password}"
+    pool_size: 20
+    max_overflow: 30
+    pool_timeout: 30
+    echo: false
+
+  # Redis Settings
+  redis:
+    host: "${REDIS_HOST:localhost}"
+    port: "${REDIS_PORT:6379}"
+    password: "${REDIS_PASSWORD:}"
+    db: 0
+    max_connections: 100
+
+# Machine Learning Configuration
+ml:
+  # Model Settings
+  models:
+    # Random Forest
+    random_forest:
+      n_estimators: 100
+      max_depth: 20
+      min_samples_split: 5
+      min_samples_leaf: 2
+      random_state: 42
+
+    # XGBoost
+    xgboost:
+      n_estimators: 200
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+
+    # LightGBM
+    lightgbm:
+      n_estimators: 200
+      max_depth: 6
+      learning_rate: 0.1
+      num_leaves: 31
+      random_state: 42
+
+    # Neural Network
+    neural_network:
+      hidden_layers: [128, 64, 32]
+      activation: "relu"
+      dropout_rate: 0.3
+      learning_rate: 0.001
+      epochs: 100
+      batch_size: 32
+
+  # Feature Engineering
+  features:
+    # Categorical Features
+    categorical:
+      - "land_use_type"
+      - "soil_type"
+      - "ownership_type"
+      - "owner_type"
+      - "location_district"
+      - "location_block"
+
+    # Numerical Features
+    numerical:
+      - "area_sqm"
+      - "ownership_duration"
+      - "distance_urban_km"
+      - "distance_road_km"
+      - "market_value_per_sqm"
+      - "population_density"
+      - "elevation_m"
+      - "slope_deg"
+
+    # Geospatial Features
+    geospatial:
+      - "lat"
+      - "lng"
+      - "distance_forest_km"
+      - "distance_water_km"
+      - "distance_mineral_km"
+
+    # Temporal Features
+    temporal:
+      - "season"
+      - "month"
+      - "year"
+
+    # Derived Features
+    derived:
+      - "price_per_acre"
+      - "land_use_density"
+      - "ownership_stability_index"
+      - "dispute_history_score"
+
+  # Training Configuration
+  training:
+    test_size: 0.2
+    validation_size: 0.2
+    cv_folds: 5
+    random_state: 42
+    stratify: true
+
+  # Hyperparameter Tuning
+  hyperparameter_tuning:
+    enabled: true
+    method: "optuna"  # optuna, grid_search, random_search
+    n_trials: 100
+    timeout: 3600  # seconds
+
+# Data Configuration
+data:
+  # Data Paths
+  paths:
+    raw_data: "data/raw"
+    processed_data: "data/processed"
+    synthetic_data: "data/synthetic"
+    models: "models"
+    logs: "logs"
+
+  # Data Quality
+  quality:
+    missing_threshold: 0.05  # Maximum allowed missing values per column
+    outlier_threshold: 3.0   # Z-score threshold for outliers
+    duplicate_threshold: 0.01 # Maximum allowed duplicates
+
+  # Synthetic Data Generation
+  synthetic:
+    n_samples: 10000
+    random_state: 42
+    noise_factor: 0.1
+    correlation_strength: 0.7
+
+# Risk Scoring
+risk:
+  # Risk Levels
+  levels:
+    low:
+      threshold: 0.2
+      color: "#28a745"
+      description: "Low probability of dispute"
+
+    medium:
+      threshold: 0.4
+      color: "#ffc107"
+      description: "Moderate probability of dispute"
+
+    high:
+      threshold: 0.7
+      color: "#fd7e14"
+      description: "High probability of dispute"
+
+    critical:
+      threshold: 1.0
+      color: "#dc3545"
+      description: "Very high probability of dispute"
+
+  # Risk Factors Weights
+  factor_weights:
+    ownership_disputes: 0.3
+    boundary_issues: 0.25
+    legal_compliance: 0.2
+    market_pressure: 0.15
+    social_factors: 0.1
+
+# Security Settings
+security:
+  # JWT Configuration
+  jwt:
+    secret_key: "${JWT_SECRET:your-secret-key}"
+    algorithm: "HS256"
+    access_token_expire_minutes: 30
+    refresh_token_expire_days: 7
+
+  # CORS
+  cors:
+    allow_origins: ["*"]
+    allow_credentials: true
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+
+  # Rate Limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 200
+
+# Monitoring Configuration
+monitoring:
+  # Prometheus Metrics
+  prometheus:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+
+  # Logging
+  logging:
+    format: "json"
+    rotation: "1 day"
+    retention: "30 days"
+    compression: "gzip"
+
+  # Health Checks
+  health_check:
+    enabled: true
+    endpoint: "/health"
+    interval: 30  # seconds
+
+# Geographical Settings
+geography:
+  # Meghalaya State Boundaries
+  meghalaya:
+    bounds:
+      north: 26.1
+      south: 24.8
+      east: 92.9
+      west: 89.8
+
+    # Districts
+    districts:
+      - "East Khasi Hills"
+      - "West Khasi Hills"
+      - "South West Khasi Hills"
+      - "Ri Bhoi"
+      - "East Jaintia Hills"
+      - "West Jaintia Hills"
+      - "East Garo Hills"
+      - "West Garo Hills"
+      - "South Garo Hills"
+      - "North Garo Hills"
+      - "South West Garo Hills"
+
+# Performance Settings
+performance:
+  # Caching
+  cache:
+    enabled: true
+    ttl: 3600  # seconds
+    max_size: 1000
+
+  # Async Settings
+  async:
+    max_workers: 10
+    queue_size: 5000
+
+  # Batch Processing
+  batch:
+    size: 1000
+    timeout: 300  # seconds
+
+# Development Settings
+development:
+  # Testing
+  testing:
+    database_url: "sqlite:///./test.db"
+    test_data_size: 1000
+
+  # Debugging
+  debug:
+    profiler: false
+    sql_echo: false
+    slow_query_threshold: 1.0  # seconds

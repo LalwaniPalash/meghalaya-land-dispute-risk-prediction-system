@@ -1,0 +1,26 @@
+{
+  "total_records": 5000,
+  "risk_distribution": {
+    "High": 1953,
+    "Medium": 1741,
+    "Low": 1117,
+    "Critical": 189
+  },
+  "district_distribution": {
+    "East Khasi Hills": 487,
+    "South West Khasi Hills": 470,
+    "West Garo Hills": 468,
+    "East Jaintia Hills": 468,
+    "West Jaintia Hills": 467,
+    "South Garo Hills": 448,
+    "Ri Bhoi": 447,
+    "North Garo Hills": 445,
+    "East Garo Hills": 436,
+    "West Khasi Hills": 435,
+    "South West Garo Hills": 429
+  },
+  "average_area_acres": 0.820294450512249,
+  "average_market_value": 1868663.412396,
+  "dispute_rate": 0.7766,
+  "resolution_rate": 0.6057172289466907
+}
