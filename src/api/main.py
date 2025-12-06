@@ -95,7 +95,7 @@ async def startup_event():
         model_info_cache = ModelInfo(
             name="LightGBM Classifier",
             version="1.0.0",
-            accuracy=0.9980,
+            accuracy=0.998,  # Test accuracy from training
             last_updated=datetime.now(),
             features=feature_columns,
             target_classes=list(risk_level_map.values())

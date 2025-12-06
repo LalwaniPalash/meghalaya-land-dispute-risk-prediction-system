@@ -384,8 +384,8 @@ curl -X POST "http://localhost:8000/predict" \
 ### Getting Help
 
 - **API Documentation**: Available at `/docs` and `/redoc`
-- **Email Support**: support@meghalaya-land-dispute.com
-- **GitHub Issues**: Report bugs at https://github.com/your-org/meghalaya-land-dispute-risk/issues
+- **Email Support**: lalwani.p@nlumeg.ac.in
+- **GitHub Issues**: Report bugs at https://github.com/LalwaniPalash/meghalaya-land-dispute-risk-prediction-system/issues
 - **Community Forum**: Join discussions at https://forum.meghalaya-land-dispute.com
 
 ### Feedback

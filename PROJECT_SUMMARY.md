@@ -105,11 +105,11 @@ meghalaya-land-dispute-risk/
 ## 🚀 Quick Start Commands
 
 ```bash
-# 1. Setup virtual environment
+# 1. ALWAYS setup virtual environment
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# 2. Install dependencies
+# 2. Install dependencies (with venv active)
 pip install -r requirements.txt
 
 # 3. Generate synthetic data
@@ -242,9 +242,9 @@ The project follows professional development practices:
 
 ## 📞 Contact Information
 
-- **Project Repository**: https://github.com/your-org/meghalaya-land-dispute-risk
+- **Project Repository**: https://github.com/LalwaniPalash/meghalaya-land-dispute-risk-prediction-system
 - **API Documentation**: Available at `/docs` endpoint
-- **Support**: support@meghalaya-land-dispute.com
+- **Support**: lalwani.p@nlumeg.ac.in
 
 ---
 

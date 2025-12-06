@@ -74,14 +74,15 @@ meghalaya-land-dispute-risk/
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-org/meghalaya-land-dispute-risk.git
+git clone https://github.com/LalwaniPalash/meghalaya-land-dispute-risk-prediction-system.git
 cd meghalaya-land-dispute-risk
 ```
 
-2. Create a virtual environment:
+2. **Always use a virtual environment**:
 ```bash
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
+# ALWAYS activate venv before working on the project
 ```
 
 3. Install dependencies:
@@ -175,8 +176,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 
 ## 📞 Contact
 
-- Project Maintainer: [Your Name](mailto:your.email@example.com)
-- Issues: [GitHub Issues](https://github.com/your-org/meghalaya-land-dispute-risk/issues)
+- Project Maintainer: [Palash Lalwani](mailto:lalwani.p@nlumeg.ac.in)
+- Issues: [GitHub Issues](https://github.com/LalwaniPalash/meghalaya-land-dispute-risk-prediction-system/issues)
 
 ---
 
