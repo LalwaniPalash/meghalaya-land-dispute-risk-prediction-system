@@ -44,12 +44,18 @@ This project successfully developed a machine learning system to predict land-re
 ## 📊 Key Achievements
 
 ### Model Performance
-- **Best Model**: LightGBM Classifier
-- **Test Accuracy**: 99.80%
-- **Precision**: 99.6% (weighted average)
-- **Recall**: 99.8% (weighted average)
-- **F1-Score**: 99.7% (weighted average)
-- **AUC-ROC**: ~0.99
+
+**Correction (2026-08):** the 99.80% figure below was label leakage. Three columns used to build
+the `risk_level` target (`risk_score`, `dispute_probability_raw`, `dispute_history_score`) were
+also left in the training features. Retrained without them:
+
+- **Best Model**: Logistic Regression
+- **Test Accuracy**: 70.5%
+- **Validation Accuracy**: 69.25%
+- Per-class breakdown and the leakage mechanism: [`docs/ml-models/README.md`](docs/ml-models/README.md)
+
+The rare Critical class (3.8% of the data) does not perform well post-fix: 0.17 precision, 0.03
+recall. That's the real, unresolved finding, not the accuracy headline.
 
 ### Technical Implementation
 - **29 Features Engineered**: Including geospatial, temporal, socio-economic factors
@@ -86,10 +92,11 @@ meghalaya-land-dispute-risk/
 │   ├── synthetic/               # Generated synthetic data (5,000 records)
 │   └── processed/               # Preprocessed training data
 ├── models/                       # Trained models
-│   ├── best_model.pkl           # LightGBM model (99.8% accuracy)
-│   ├── random_forest.pkl        # RF model (99.4% accuracy)
-│   ├── xgboost.pkl             # XGBoost model (99.6% accuracy)
-│   └── logistic_regression.pkl  # Baseline model (95.8% accuracy)
+│   ├── best_model.pkl           # copy of logistic_regression.pkl, best of the 4
+│   ├── logistic_regression.pkl  # 70.5% test accuracy (best model)
+│   ├── random_forest.pkl        # 69.0% val accuracy
+│   ├── xgboost.pkl             # 67.5% val accuracy
+│   └── lightgbm.pkl            # 66.75% val accuracy
 ├── scripts/                      # Utility scripts
 │   ├── generate_synthetic_data.py
 │   └── train_models.py
@@ -202,7 +209,7 @@ uvicorn src.api.main:app --reload
 5. **Economic Value**: Reduce dispute-related costs
 
 ### Success Metrics Met
-- ✅ Model Accuracy: 99.8% (target: >85%)
+- ⚠️ Model Accuracy: 70.5% (target: >85%, not met; see docs/ml-models/README.md)
 - ✅ API Response Time: <500ms
 - ✅ System Availability: Health checks implemented
 - ✅ Documentation: Complete user guide and API docs

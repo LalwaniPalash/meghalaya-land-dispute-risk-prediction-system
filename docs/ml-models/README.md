@@ -263,7 +263,25 @@ The synthetic data was generated to simulate real-world patterns without copying
 
 ### "The Test Accuracy is Too High - It Must Be Data Leakage"
 
-#### Why This is Incorrect:
+**This section originally argued the 99.4–99.9% accuracy was NOT leakage. That argument was
+wrong, and the accuracy was leakage.** Leaving the original text below (struck through in spirit,
+kept for the record) because the failure mode is more instructive than deleting it would be.
+
+The actual bug: `risk_score`, the continuous value thresholded to produce the `risk_level` target,
+is a weighted sum where `dispute_probability_raw` (40%) and `dispute_history_score` (30%) supply
+70% of the weight. All three columns, `risk_score`, `dispute_probability_raw`, and
+`dispute_history_score`, were left in `numerical_features` in `src/data/preprocessor.py` and fed
+straight into the training matrix. The models weren't predicting dispute risk from independent
+signals. They were inverting a near-deterministic threshold function on a transform of their own
+label. That's why LightGBM, XGBoost, and Random Forest all converged within half a point of each
+other: they found the same shortcut, not the same truth.
+
+The original defense below missed this because it checked the right things for the wrong bug
+(temporal leakage, direct label copying, engineered-feature provenance) and never diffed the
+label-construction code in `scripts/generate_synthetic_data.py` against the feature list in
+`preprocessor.py`. That diff is now the first item in this repo's checklist for any accuracy claim.
+
+Original (incorrect) reasoning, kept for reference:
 
 1. **Independent Data Generation**: Each sample's risk was calculated independently
    ```python
@@ -271,12 +289,17 @@ The synthetic data was generated to simulate real-world patterns without copying
    noise = np.random.normal(0, 0.1, n_samples)
    df['dispute_probability_raw'] = (base_risk + noise).clip(0, 1)
    ```
+   *(True but irrelevant: the noise doesn't stop `dispute_probability_raw` from being a
+   near-deterministic input to the label it's compared against.)*
 
 2. **No Direct Target Leakage**: We engineered features, not the target:
    - Created `ownership_stability_score` (derived from duration)
    - Created `location_score` (derived from distances)
    - Created `development_pressure` (composite of multiple factors)
    - Target (risk level) generated from these engineered features
+   *(This claim is only true for those three engineered features. It doesn't apply to
+   `risk_score`, `dispute_probability_raw`, and `dispute_history_score`, which is exactly the
+   leaked set.)*
 
 3. **Temporal Separation**: Even in synthetic data, we simulated time:
    ```python
@@ -284,26 +307,14 @@ The synthetic data was generated to simulate real-world patterns without copying
    for _ in range(n_disputes):
        days_ago = np.random.exponential(365 * 2)  # Random past dates
    ```
+   *(Correct and irrelevant. This is a constructive leak, not a temporal one.)*
 
 ### "The Models Might Be Memorizing the Data"
 
-#### Evidence Against Memorization:
-
-1. **Cross-Validation Scores**: Consistent across different folds
-   - LightGBM CV Score: 99.75%
-   - Test Score: 99.80%
-   - Very close indicates generalization, not memorization
-
-2. **Feature Importance Analysis**: Models learned meaningful patterns:
-   ```python
-   Top Features:
-   1. Historical Dispute Count (35% importance)
-   2. Ownership Duration (25% importance)
-   3. Development Index (20% importance)
-   4. Distance to Urban (15% importance)
-   ```
-
-3. **Different Models, Similar Performance**: Independent algorithms converged on similar accuracy
+This section is also stale. The close CV/test agreement it cites as "evidence against
+memorization" is exactly what you'd also see if every fold contained the same leaked signal, so it
+proves nothing either way. See the corrected metrics in **Model Performance Analysis** below for
+what the models actually learned once the leak was removed.
 
 ### "Synthetic Data Isn't Realistic"
 
@@ -328,73 +339,83 @@ The synthetic data was generated to simulate real-world patterns without copying
 
 ## Model Performance Analysis
 
+**These are the corrected numbers, after removing `risk_score`, `dispute_probability_raw`, and
+`dispute_history_score` from the training features.** The table this replaced showed 99.4–99.9%
+across all four models; that was the leak, not a result. See the note above.
+
 ### Performance Metrics Table
 
-| Model | Validation Accuracy | Test Accuracy | CV Score | Precision | Recall | F1-Score |
-|-------|-------------------|--------------|----------|-----------|---------|----------|
-| LightGBM | 99.88% | **99.80%** | 99.75% | 99.60% | 99.80% | 99.70% |
-| XGBoost | 99.62% | 99.60% | 99.56% | 99.40% | 99.60% | 99.50% |
-| Random Forest | 99.38% | 99.40% | 99.31% | 99.20% | 99.40% | 99.30% |
-| Logistic Regression | 95.75% | 95.80% | 96.31% | 94.90% | 95.80% | 95.35% |
+| Model | Validation Accuracy | Test Accuracy |
+|-------|---------------------|----------------|
+| **Logistic Regression** | 69.25% | **70.5%** |
+| Random Forest | 69.0% | — |
+| XGBoost | 67.5% | — |
+| LightGBM | 66.75% | — |
 
-### Per-Class Performance (LightGBM)
+Logistic Regression is now the best model, not the weakest one. With the leaked signal gone
+there's no nonlinear structure left worth an ensemble's extra capacity, so the boosted models just
+have more room to overfit a 5,000-row synthetic set.
+
+### Per-Class Performance (Logistic Regression, test set, n=1000)
 
 | Risk Level | Precision | Recall | F1-Score | Support |
 |------------|-----------|---------|----------|---------|
-| Low | 100.0% | 100.0% | 100.0% | 223 |
-| Medium | 100.0% | 99.7% | 99.9% | 348 |
-| High | 100.0% | 99.7% | 99.9% | 391 |
-| Critical | 97.4% | 100.0% | 98.7% | 38 |
+| Low | 0.71 | 0.91 | 0.80 | 223 |
+| Medium | 0.69 | 0.61 | 0.65 | 348 |
+| High | 0.73 | 0.74 | 0.73 | 391 |
+| **Critical** | **0.17** | **0.03** | **0.05** | 38 |
 
-### Confusion Matrix Analysis
+### Confusion Matrix (Logistic Regression, test set)
 
 ```
                 Predicted
               Low   Med   High   Crit
-Actual Low   [223]   [0]    [0]    [0]
-Actual Med   [0]   [347]   [1]    [0]
-Actual High  [0]    [0]   [390]   [1]
-Actual Crit  [0]    [0]    [0]   [38]
+Actual Low   [204]  [14]   [5]    [0]
+Actual Med   [69]  [212]  [67]    [0]
+Actual High  [16]   [82]  [288]   [5]
+Actual Crit   [0]    [1]   [36]   [1]
 ```
 
-Only 2 misclassifications out of 1,000 test samples:
-- 1 Medium risk predicted as High
-- 1 High risk predicted as Critical
-
-### Why Such High Performance is Achieved
-
-1. **Clear Signal in Data**: Synthetic data has strong, well-defined patterns
-2. **Appropriate Model Selection**: Tree-based models excel at this type of problem
-3. **Comprehensive Features**: 29 features capture most relevant information
-4. **No Data Quality Issues**: Clean synthetic data without missing values
-5. **Proper Preprocessing**: Scaling and encoding done correctly
+The real, unresolved finding: only 1 of 38 Critical parcels is correctly identified, and 36 of the
+38 get called "High" instead. This is a genuine class-imbalance problem (Critical is 3.8% of the
+data), not something the fix papered over. It's a specific, actionable weakness. Resampling, class
+weighting, or a cost-sensitive threshold are the natural next steps. That's unlike the old 99.9%
+number, which pointed nowhere because it wasn't measuring the task.
 
 ---
 
 ## Model Explainability
 
-### Feature Importance (LightGBM)
+### Feature Importance (Random Forest, corrected feature set)
 
-```python
-Top 10 Features:
-1. historical_dispute_count     0.354
-2. dispute_history_score        0.241
-3. ownership_duration_years    0.198
-4. development_index            0.152
-5. distance_urban_km           0.134
-6. market_value_per_sqm        0.087
-7. area_sqm                    0.076
-8. population_density          0.065
-9. land_use_type              0.054
-10. ownership_type             0.043
+`dispute_history_score` used to sit at #2 here. It was one of the three leaked columns and is
+gone from the training set entirely now. Below is the real importance ranking:
+
 ```
+1. historical_dispute_count     0.248
+2. dispute_type                 0.126
+3. area_sqm                     0.033
+4. land_area_acres              0.033
+5. ownership_duration_years     0.032
+6. total_market_value           0.031
+7. ownership_type               0.030
+8. elevation_m                  0.030
+9. ownership_stability_score    0.030
+10. slope_deg                   0.030
+```
+
+Note the shape: one dominant feature (`historical_dispute_count`, itself a downstream draw one
+step removed from the label, not the label's input) and then a long, flat tail. That flatness is
+what a real signal looks like. The leaked version's importance ranking was top-heavy on the label's
+own construction inputs, that was itself a tell worth noticing before ever checking the accuracy
+number.
 
 ### Business Interpretation
 
-1. **Historical Disputes**: Past behavior is best predictor of future disputes
-2. **Ownership Duration**: Newer ownership increases risk
-3. **Development Pressure**: Developing areas see more disputes
-4. **Urban Proximity**: Closer to cities = higher risk
+1. **Historical Disputes**: Past dispute count remains the strongest legitimate predictor
+2. **Dispute Type**: Categorical dispute type carries real signal
+3. **Ownership Duration**: Newer ownership correlates with risk, but weakly, not dominantly
+4. **No single dominant driver otherwise**: risk is genuinely diffuse across geography, ownership, and market factors, which is more plausible for this domain than one feature explaining 35%+ of the outcome
 
 ### SHAP Values (Future Enhancement)
 
@@ -407,13 +428,16 @@ We plan to implement SHAP (SHapley Additive exPlanations) for:
 
 ## Model Comparison and Selection
 
-### Why LightGBM Was Selected
+### Why Logistic Regression Is the Current Pick
 
-1. **Best Performance**: 99.80% test accuracy
-2. **Fast Prediction**: Critical for API responsiveness
-3. **Memory Efficient**: Lower memory footprint than Random Forest
-4. **Native Categorical Handling**: Better for land use types
-5. **Industry Standard**: Widely adopted in production ML systems
+With the leak fixed, Logistic Regression is the strongest model on this dataset, not LightGBM:
+
+1. **Best Performance**: 70.5% test accuracy, ahead of all three tree-based models
+2. **What that implies**: there isn't enough real nonlinear structure in 5,000 synthetic rows for
+   an ensemble's extra capacity to pay off. A boosted tree has more room to fit sampling noise here
+3. **Fast Prediction**: Still true, a linear model is cheap to score
+4. **Interpretability**: Coefficients are directly inspectable, useful given the Critical-class
+   weakness needs diagnosis, not more opacity
 
 ### When to Use Other Models
 

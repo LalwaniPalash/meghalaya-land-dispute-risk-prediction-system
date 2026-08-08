@@ -204,11 +204,12 @@ CREATE TABLE land_records (
 
 #### Model Training (`scripts/train_models.py`)
 ```python
-# 4 models implemented:
-1. Random Forest - 99.38% accuracy
-2. XGBoost - 99.62% accuracy
-3. LightGBM - 99.88% accuracy (BEST)
-4. Logistic Regression - 95.75% accuracy (baseline)
+# 4 models implemented (corrected numbers, see docs/ml-models/README.md
+# for the label-leakage bug that produced the earlier 99%+ figures):
+1. Logistic Regression - 70.5% test accuracy (BEST)
+2. Random Forest - 69.0% accuracy
+3. XGBoost - 67.5% accuracy
+4. LightGBM - 66.75% accuracy
 ```
 
 #### Model Features (29 total)
@@ -295,12 +296,11 @@ Test Coverage:
 
 #### Model Validation
 ```python
-# Performance metrics achieved:
-- Accuracy: 99.8%
-- Precision: 99.6%
-- Recall: 99.8%
-- F1-Score: 99.7%
-- AUC-ROC: ~0.99
+# Performance metrics achieved (post label-leakage fix, best model = Logistic Regression):
+- Test Accuracy: 70.5%
+- Validation Accuracy: 69.25%
+# Critical class (3.8% of data) is the unresolved weakness: 0.17 precision, 0.03 recall.
+# See docs/ml-models/README.md for the full breakdown.
 ```
 
 #### Integration Testing
@@ -411,7 +411,7 @@ locust -f tests/performance/locustfile.py
 ### Quantitative Achievements
 | Metric | Target | Achieved |
 |--------|--------|----------|
-| Model Accuracy | >85% | 99.8% |
+| Model Accuracy | >85% | 70.5% (not met; see docs/ml-models/README.md) |
 | API Response Time | <500ms | ~100-200ms |
 | Test Coverage | >80% | Framework in place |
 | Documentation | 100% | Complete |

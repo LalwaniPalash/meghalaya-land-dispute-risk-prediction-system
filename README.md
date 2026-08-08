@@ -130,14 +130,19 @@ uvicorn src.api.main:app --reload
 
 ## 📈 Model Performance
 
-Our models achieve:
-- **Accuracy**: 87.3%
-- **Precision**: 85.6%
-- **Recall**: 89.2%
-- **F1-Score**: 87.4%
-- **AUC-ROC**: 0.92
+> **Correction (2026-08):** earlier versions of this repo reported 99.4–99.9% accuracy across
+> Random Forest, XGBoost, and LightGBM. That was label leakage: three columns used to construct
+> the `risk_level` target (`risk_score`, `dispute_probability_raw`, `dispute_history_score`) were
+> also left in the training features. The numbers below are from the corrected feature set. See
+> [`docs/ml-models/README.md`](docs/ml-models/README.md) for the full writeup.
 
-*Metrics on held-out test dataset*
+Best model (Logistic Regression):
+- **Test Accuracy**: 70.5%
+- **Validation Accuracy**: 69.25%
+
+By class (test set, n=1000): Low 0.71 precision / 0.91 recall, Medium 0.69 / 0.61, High 0.73 /
+0.74, **Critical 0.17 / 0.03**. The rare class (3.8% of data) is not solved by this model. That's
+the honest open problem, not the headline.
 
 ## 🧪 Testing
 

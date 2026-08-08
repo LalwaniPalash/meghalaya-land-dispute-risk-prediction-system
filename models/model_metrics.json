@@ -1,298 +1,298 @@
 {
   "random_forest": {
-    "accuracy": 0.99375,
-    "cv_score": 0.9931268547059343,
+    "accuracy": 0.69,
+    "cv_score": 0.7037528727244594,
     "classification_report": {
       "Low": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.7488372093023256,
+        "recall": 0.8994413407821229,
+        "f1-score": 0.817258883248731,
         "support": 179.0
       },
       "Medium": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.6621621621621622,
+        "recall": 0.5268817204301075,
+        "f1-score": 0.5868263473053892,
         "support": 279.0
       },
       "High": {
-        "precision": 0.9842271293375394,
-        "recall": 1.0,
-        "f1-score": 0.9920508744038156,
+        "precision": 0.6721763085399449,
+        "recall": 0.782051282051282,
+        "f1-score": 0.7229629629629629,
         "support": 312.0
       },
       "Critical": {
-        "precision": 1.0,
-        "recall": 0.8333333333333334,
-        "f1-score": 0.9090909090909091,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
         "support": 30.0
       },
-      "accuracy": 0.99375,
+      "accuracy": 0.69,
       "macro avg": {
-        "precision": 0.9960567823343849,
-        "recall": 0.9583333333333334,
-        "f1-score": 0.9752854458736812,
+        "precision": 0.5207939200011081,
+        "recall": 0.5520935858158781,
+        "f1-score": 0.5317620483792708,
         "support": 800.0
       },
       "weighted avg": {
-        "precision": 0.9938485804416405,
-        "recall": 0.99375,
-        "f1-score": 0.9934907501083972,
+        "precision": 0.6606301399660279,
+        "recall": 0.69,
+        "f1-score": 0.6694729193052136,
         "support": 800.0
       }
     },
     "feature_importance": [
       {
-        "feature": "risk_score",
-        "importance": 0.5379288536458781
-      },
-      {
-        "feature": "dispute_history_score",
-        "importance": 0.09440638879264451
-      },
-      {
         "feature": "historical_dispute_count",
-        "importance": 0.09096257859549153
+        "importance": 0.24765020874360258
       },
       {
         "feature": "dispute_type",
-        "importance": 0.06733658950676892
-      },
-      {
-        "feature": "dispute_probability_raw",
-        "importance": 0.04235953684708077
-      },
-      {
-        "feature": "ownership_type",
-        "importance": 0.0116314317660396
+        "importance": 0.126230333004524
       },
       {
         "feature": "area_sqm",
-        "importance": 0.011526500963649006
+        "importance": 0.033305540067928366
       },
       {
         "feature": "land_area_acres",
-        "importance": 0.011178613390726408
+        "importance": 0.032901572125425944
+      },
+      {
+        "feature": "ownership_duration_years",
+        "importance": 0.03246767863436493
       },
       {
         "feature": "total_market_value",
-        "importance": 0.010813387063138233
+        "importance": 0.031188069606746208
+      },
+      {
+        "feature": "ownership_type",
+        "importance": 0.03031606795431105
+      },
+      {
+        "feature": "elevation_m",
+        "importance": 0.0301814927292823
       },
       {
         "feature": "ownership_stability_score",
-        "importance": 0.009329422583415192
+        "importance": 0.02991105912475078
+      },
+      {
+        "feature": "slope_deg",
+        "importance": 0.029576779924996015
       }
     ]
   },
   "xgboost": {
-    "accuracy": 0.99625,
-    "cv_score": 0.9956257806396103,
+    "accuracy": 0.675,
+    "cv_score": 0.6987538486155533,
     "classification_report": {
       "Low": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.7440758293838863,
+        "recall": 0.8770949720670391,
+        "f1-score": 0.8051282051282052,
         "support": 179.0
       },
       "Medium": {
-        "precision": 0.9964028776978417,
-        "recall": 0.992831541218638,
-        "f1-score": 0.9946140035906643,
+        "precision": 0.634453781512605,
+        "recall": 0.5412186379928315,
+        "f1-score": 0.5841392649903289,
         "support": 279.0
       },
       "High": {
-        "precision": 0.9936102236421726,
-        "recall": 0.9967948717948718,
-        "f1-score": 0.9952,
+        "precision": 0.6666666666666666,
+        "recall": 0.7435897435897436,
+        "f1-score": 0.703030303030303,
         "support": 312.0
       },
       "Critical": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
         "support": 30.0
       },
-      "accuracy": 0.99625,
+      "accuracy": 0.675,
       "macro avg": {
-        "precision": 0.9975032753350036,
-        "recall": 0.9974066032533775,
-        "f1-score": 0.997453500897666,
+        "precision": 0.5112990693907895,
+        "recall": 0.5404758384124035,
+        "f1-score": 0.5230744432872093,
         "support": 800.0
       },
       "weighted avg": {
-        "precision": 0.9962534908175695,
-        "recall": 0.99625,
-        "f1-score": 0.9962496337522441,
+        "precision": 0.6477527231271655,
+        "recall": 0.675,
+        "f1-score": 0.6580478227446314,
         "support": 800.0
       }
     },
     "feature_importance": [
       {
-        "feature": "risk_score",
-        "importance": 0.3295237123966217
-      },
-      {
         "feature": "historical_dispute_count",
-        "importance": 0.3063572943210602
-      },
-      {
-        "feature": "dispute_history_score",
-        "importance": 0.10008171945810318
+        "importance": 0.2635404169559479
       },
       {
         "feature": "dispute_type",
-        "importance": 0.09748862683773041
-      },
-      {
-        "feature": "value_density",
-        "importance": 0.020088477060198784
-      },
-      {
-        "feature": "dispute_probability_raw",
-        "importance": 0.017104702070355415
-      },
-      {
-        "feature": "land_area_acres",
-        "importance": 0.013463994488120079
+        "importance": 0.2060714066028595
       },
       {
         "feature": "ownership_type",
-        "importance": 0.012568794190883636
+        "importance": 0.04351523518562317
       },
       {
         "feature": "area_sqm",
-        "importance": 0.012499663978815079
+        "importance": 0.028800692409276962
+      },
+      {
+        "feature": "ownership_stability_score",
+        "importance": 0.027564741671085358
+      },
+      {
+        "feature": "ownership_duration_years",
+        "importance": 0.02656751498579979
+      },
+      {
+        "feature": "land_area_acres",
+        "importance": 0.026184793561697006
       },
       {
         "feature": "total_market_value",
-        "importance": 0.006853210274130106
+        "importance": 0.023072578012943268
+      },
+      {
+        "feature": "development_index",
+        "importance": 0.02214330993592739
+      },
+      {
+        "feature": "value_density",
+        "importance": 0.022137068212032318
       }
     ]
   },
   "lightgbm": {
-    "accuracy": 0.99875,
-    "cv_score": 0.997500487945547,
+    "accuracy": 0.6675,
+    "cv_score": 0.6928161520819304,
     "classification_report": {
       "Low": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.7614213197969543,
+        "recall": 0.8379888268156425,
+        "f1-score": 0.7978723404255319,
         "support": 179.0
       },
       "Medium": {
-        "precision": 0.9964285714285714,
-        "recall": 1.0,
-        "f1-score": 0.998211091234347,
+        "precision": 0.6007751937984496,
+        "recall": 0.5555555555555556,
+        "f1-score": 0.5772811918063314,
         "support": 279.0
       },
       "High": {
-        "precision": 1.0,
-        "recall": 0.9967948717948718,
-        "f1-score": 0.9983948635634029,
+        "precision": 0.6666666666666666,
+        "recall": 0.7307692307692307,
+        "f1-score": 0.6972477064220184,
         "support": 312.0
       },
       "Critical": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1-score": 1.0,
+        "precision": 0.3333333333333333,
+        "recall": 0.03333333333333333,
+        "f1-score": 0.06060606060606061,
         "support": 30.0
       },
-      "accuracy": 0.99875,
+      "accuracy": 0.6675,
       "macro avg": {
-        "precision": 0.9991071428571429,
-        "recall": 0.999198717948718,
-        "f1-score": 0.9991514886994375,
+        "precision": 0.590549128398851,
+        "recall": 0.5394117366184406,
+        "f1-score": 0.5332518248149856,
         "support": 800.0
       },
       "weighted avg": {
-        "precision": 0.9987544642857142,
-        "recall": 0.99875,
-        "f1-score": 0.9987501148577056,
+        "precision": 0.6523883691417778,
+        "recall": 0.6675,
+        "f1-score": 0.6540500845899854,
         "support": 800.0
       }
     },
     "feature_importance": [
       {
-        "feature": "risk_score",
-        "importance": 3359
-      },
-      {
-        "feature": "dispute_probability_raw",
-        "importance": 449
-      },
-      {
-        "feature": "total_market_value",
-        "importance": 433
-      },
-      {
-        "feature": "distance_forest_km",
-        "importance": 401
-      },
-      {
         "feature": "area_sqm",
-        "importance": 308
+        "importance": 1713
       },
       {
-        "feature": "dispute_type",
-        "importance": 271
-      },
-      {
-        "feature": "district",
-        "importance": 261
+        "feature": "elevation_m",
+        "importance": 1468
       },
       {
         "feature": "slope_deg",
-        "importance": 172
+        "importance": 1324
+      },
+      {
+        "feature": "total_market_value",
+        "importance": 1198
+      },
+      {
+        "feature": "distance_mineral_km",
+        "importance": 1150
+      },
+      {
+        "feature": "distance_forest_km",
+        "importance": 1136
+      },
+      {
+        "feature": "distance_urban_km",
+        "importance": 1120
+      },
+      {
+        "feature": "distance_water_km",
+        "importance": 1088
+      },
+      {
+        "feature": "market_value_per_sqm",
+        "importance": 1027
       },
       {
         "feature": "ownership_duration_years",
-        "importance": 164
-      },
-      {
-        "feature": "location_score",
-        "importance": 152
+        "importance": 984
       }
     ]
   },
   "logistic_regression": {
-    "accuracy": 0.9575,
-    "cv_score": 0.963127434965504,
+    "accuracy": 0.6925,
+    "cv_score": 0.7068774825878169,
     "classification_report": {
       "Low": {
-        "precision": 0.9470899470899471,
-        "recall": 1.0,
-        "f1-score": 0.9728260869565217,
+        "precision": 0.7205240174672489,
+        "recall": 0.9217877094972067,
+        "f1-score": 0.8088235294117647,
         "support": 179.0
       },
       "Medium": {
-        "precision": 0.9709090909090909,
-        "recall": 0.956989247311828,
-        "f1-score": 0.9638989169675091,
+        "precision": 0.6607929515418502,
+        "recall": 0.5376344086021505,
+        "f1-score": 0.5928853754940712,
         "support": 279.0
       },
       "High": {
-        "precision": 0.95,
-        "recall": 0.9743589743589743,
-        "f1-score": 0.9620253164556962,
+        "precision": 0.6967930029154519,
+        "recall": 0.7660256410256411,
+        "f1-score": 0.7297709923664122,
         "support": 312.0
       },
       "Critical": {
-        "precision": 1.0,
-        "recall": 0.5333333333333333,
-        "f1-score": 0.6956521739130435,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
         "support": 30.0
       },
-      "accuracy": 0.9575,
+      "accuracy": 0.6925,
       "macro avg": {
-        "precision": 0.9669997594997595,
-        "recall": 0.8661703887510339,
-        "f1-score": 0.8986006235731926,
+        "precision": 0.5195274929811378,
+        "recall": 0.5563619397812496,
+        "f1-score": 0.532869974318062,
         "support": 800.0
       },
       "weighted avg": {
-        "precision": 0.9585159211159211,
-        "recall": 0.9575,
-        "f1-score": 0.9551064141884011,
+        "precision": 0.6634180618955434,
+        "recall": 0.6925,
+        "f1-score": 0.6723537264323405,
         "support": 800.0
       }
     }

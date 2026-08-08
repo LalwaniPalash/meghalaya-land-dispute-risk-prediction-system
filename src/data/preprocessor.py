@@ -40,10 +40,14 @@ class LandDisputeDataPreprocessor:
             'total_market_value', 'price_per_acre', 'distance_urban_km',
             'distance_road_km', 'distance_forest_km', 'distance_water_km',
             'distance_mineral_km', 'population_density', 'development_index',
-            'infrastructure_access', 'historical_dispute_count',
-            'dispute_history_score', 'dispute_probability_raw',
-            'risk_score'
+            'infrastructure_access', 'historical_dispute_count'
         ]
+        # excluded: dispute_history_score, dispute_probability_raw, risk_score
+        # these are the literal weighted inputs used to construct risk_level
+        # (the target) in generate_synthetic_data.py — including them is label
+        # leakage, not a feature. historical_dispute_count stays: it's a
+        # Poisson-sampled downstream draw, one step removed from the label
+        # construction, analogous to a real observable record.
         self.exclude_features = [
             'parcel_id', 'latitude', 'longitude', 'risk_label',
             'last_dispute_days_ago', 'dispute_start_date',
